@@ -4,7 +4,7 @@
   "theme": { "light": "catppuccin-latte", "dark": "catppuccin-frappe" },
   "titlebar": "none",
   "traffic_lights": [12, 16],
-  "background": "background",
+  "background": "chrome",
   "terminal_padding": [8, 0],
   "divider": { "width": 1, "color": "border" },
   "children": [
@@ -51,11 +51,12 @@
             {
               "id": "main",
               "type": "block",
+              "background": "chrome",
               "content": {
                 "tab": "active",
                 "pane": {
                   "gap": 8,
-                  "radius": 10,
+                  "corners": { "radii": [10, 10, 10, 10], "outside": "chrome" },
                   "background": "background",
                   "lone": true,
                   "border": { "width": 1, "color": "border" },

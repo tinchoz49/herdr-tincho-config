@@ -92,6 +92,10 @@ consolidated below.
 
 ### Changed
 
+- The `tincho` layout rounds panes with Herdr 0.1.19's `corners` cut in place of
+  a pane `radius`, and the space around the panes is `chrome` again, apart from
+  the terminal's color. Programs that paint their own background stay inside
+  the curve. Needs Herdr 0.1.19+.
 - Pi extension installation is conditional: an existing `~/.pi` directory or a
   nonempty explicit `PI_CODING_AGENT_DIR` is required. Otherwise the installer
   skips Pi without creating its directory or modifying its manifest, including
