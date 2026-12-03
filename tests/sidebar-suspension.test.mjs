@@ -257,3 +257,23 @@ test("a stand-in is never recorded as the terminal's last agent", async () => {
   // The suspension label is set, but the agent's old report is still there.
   assert.deepEqual(await labelPass({ ...agent(), program: { key: "agent", name: "agent", icon: null, tint: false, agent: true, shell: false } }, { [LABEL]: "pi", [SUSPENDED]: record }), []);
 });
+
+// The fold chevron of a tab with panes under it: its press is its own, like
+// ↻ and ✕. A press left to the row arms a drag of the tab, and the rows the
+// fold opens move under the pointer, so a click on it dragged the tab.
+test("a press on the fold chevron stops at the chevron, so it never arms a drag of the tab", () => {
+  const view = new TabTree();
+  view.folded = new Set();
+  view.labels = new Map([["t7", {}]]);
+  view.cores = new Map([["t7", { address: "t7", state: "live", labels: {}, foreground: { pid: 400, argv: ["pi"], name: "pi" } }]]);
+  const child = { ...shell(), pane: "p8", terminal: "t8" };
+  const tree = view.tabRow(theme, { active: false }, { id: "tab7", named: false }, { p: agent(), kids: [{ p: child, kids: [] }] }, false, "project", null);
+  const chevron = nodes(tree).find((n) => n.calls.some(([m, id]) => m === "id" && id === "tab-fold-tab7"));
+  assert.ok(chevron, "the chevron is rendered");
+  const press = chevron.calls.find(([m, button]) => m === "on_mouse_down" && button === "left");
+  assert.ok(press, "the chevron handles its own left press");
+  let stopped = false;
+  press[2]({ position: { x: 0, y: 0 } }, { stop_propagation: () => { stopped = true; } });
+  assert.equal(stopped, true);
+  assert.equal(view.press ?? null, null, "no drag is armed");
+});

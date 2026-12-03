@@ -427,6 +427,9 @@ export default class TabTree extends View {
       .on_mouse_down("right", () => openOverlay({ mod: "tab-menu", kind: "popup", width: 220, height: 270, props: { tab: "tab", target: { id: tab.id, space: s.id, terminal: p.terminal } } }))
       .child(div().id(`tab-fold-${tab.id}`).w(12).flex_none().text_color(t.dim)
         .when(root.kids.length > 0, (el) => el.hover((el) => el.text_color(t.foreground))
+          // Its own press, like ↻ and ✕: the row's would arm a drag of the
+          // tab, and the rows the fold opens move under the pointer.
+          .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
           .on_click((_e, cx) => { cx.stop_propagation(); this.fold(tab.id, cx); })
           .child(svg(`${ICONS}/chevron-${kidsOpen ? "down" : "right"}.svg`).size(11))))
       .child(this.glyph(t, p, d.k, 16, held === "suspended"))
